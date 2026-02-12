@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumesh Weerasekara | ICT Class</title>
+    <style>
+	/* General Reset and Font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f7f9; /* Light grey/off-white background */
+}
+
+/* Color Variables */
+:root {
+    --primary-color: #2c3e50; /* Dark Blue/Navy */
+    --secondary-color: #3498db; /* Bright Blue */
+    --accent-color: #ecf0f1; /* Light Grey */
+    --text-dark: #333;
+    --text-light: #fff;
+}
+
+/* Utility Class */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--primary-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s;
+    padding: 5px 0;
+}
+
+.nav-links a:hover {
+    color: var(--secondary-color);
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    height: 3px;
+    width: 25px;
+    background: var(--text-light);
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+/* --- Hero Section (Home) --- */
+.hero-section {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.hero-section .lead {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #1e3040; /* Slightly darker primary */
+}
+
+/* --- Content Sections --- */
+.content-section {
+    padding: 60px 0;
+}
+
+.grey-bg {
+    background-color: var(--accent-color); /* Light grey background */
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #666;
+}
+
+/* --- About Sir Section --- */
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--primary-color);
+    flex-shrink: 0;
+}
+
+.about-text h3 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.contact-title {
+    margin-top: 20px;
+    color: var(--primary-color);
+}
+
+.contact-list {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.contact-list li {
+    margin-bottom: 8px;
+}
+
+.contact-list a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+/* --- YouTube Videos Section --- */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.video-item {
+    background-color: var(--text-light);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.video-item iframe {
+    display: block;
+}
+
+.video-title {
+    padding: 15px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* --- Time Table Section --- */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.class-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: var(--text-light);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.class-table th, .class-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.class-table thead th {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.class-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.class-table tbody tr:hover {
+    background-color: #eaf2f8; /* Highlight on hover */
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+}
+
+/* --- Responsiveness (Media Queries) --- */
+
+@media (max-width: 768px) {
+    /* Navigation Adjustments */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px; /* Below the navbar */
+        left: 0;
+        background-color: var(--primary-color);
+        padding: 10px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 0;
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 10px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* Hero Section Adjustments */
+    .hero-section {
+        padding: 80px 15px;
+    }
+
+    .hero-section h2 {
+        font-size: 2rem;
+    }
+
+    /* About Section Adjustments */
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-img {
+        margin-bottom: 20px;
+    }
+
+    .about-text {
+        padding: 0 15px;
+    }
+
+    .contact-list {
+        text-align: left; /* Keep lists readable */
+        max-width: 300px;
+        margin: 10px auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .class-table th, .class-table td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+}</style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">Rumesh Weerasekara-ICT</h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#videos">Videos</a></li>
+                    <li><a href="#timetable">Timetable</a></li>
+                </ul>
+                <div class="menu-toggle" id="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="container">
+                <h2>Welcome to the Digital World!</h2>
+                <p class="lead">Join Mr. Rumesh Weerasekara for comprehensive and practical ICT classes. Our goal is to equip you with the essential knowledge and skills needed to thrive in the modern technological landscape. Learn coding, system analysis, and much more!</p>
+                <a href="https://wa.me/94702568505" class="btn">Contact Your Teacher</a>
+            </div>
+        </section>
+
+        <section id="about" class="content-section grey-bg">
+            <div class="container">
+                <h2 class="section-title">👨‍🏫 About Sir Rumesh Weerasekara</h2>
+                <div class="about-content">
+                    <img src="Rumesh.jpg" alt="Rumesh Weerasekara Profile Picture" class="profile-img">
+                    <div class="about-text">
+                        <h3>Your Guide to Information & Communication Technology</h3>
+                        <p>Rumesh Weerasekara is a dedicated ICT educator committed to making complex technological concepts accessible and engaging for all students. With years of experience and a passion for digital innovation, he provides hands-on training for O/L and A/L students.</p>
+                        <h4 class="contact-title">Contact Information:</h4>
+                        <ul class="contact-list">
+                           
+                            <li>Facebook: <a href="https://www.facebook.com/rumesh.weerasekara" target="_blank">rumesh weerasekara</a></li>
+                            <li>YouTube: <a href="https://youtube.com/@rumesh_weerasekara?si=Z1gqbg8FGnVAnZRX" target="_blank">Rumesh weerasekara</a></li>
+                            <li>WhatsApp: <a href="tel:+94763404910">070 256 8505</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="videos" class="content-section">
+            <div class="container">
+                <h2 class="section-title">📺 Latest Video Lessons</h2>
+                <p class="subtitle">Stay updated with the newest tutorials and class content from the official YouTube channel.</p>
+                <div class="video-grid">
+                    <div class="video-item">
+                       <iframe width="100%" height="200" <img src="2.avif" title="Placeholder Video 3" frameborder="0" allowfullscreen></iframe>
+                        <p class="video-title">අවසාන දවස් 30 ICT වෙනුවෙන් කරන්න ඔන වැඩ ටික.</p>
+                    </div>
+                    <div class="video-item">
+                        <iframe width="100%" height="200" <img src="1.jpg" title="Placeholder Video 2" frameborder="0" allowfullscreen></iframe>
+                        <p class="video-title"><a href="https://youtu.be/qxFSl7i7p3E?si=xGyPnNa7BFdYUXvc" >දවස් 60න් ICT A එකක් ගමූ- 2025 A/L MMP - ICT  </a>   </p>
+                    </div>
+                    <div class="video-item">
+                        <iframe width="100%" height="200" <img src="2.avif" title="Placeholder Video 3" frameborder="0" allowfullscreen></iframe>
+                        <p class="video-title"><a href="https://youtu.be/qxFSl7i7p3E?si=xGyPnNa7BFdYUXvc" >මාස 03න් ICT වලට A එකක් | VIP Plan  </a></p>
+                    </div>
+                    <div class="video-item">
+                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/YOUTUBE_VIDEO_ID_4" title="Placeholder Video 4" frameborder="0" allowfullscreen></iframe>
+                        <p class="video-title">Placeholder: System Analysis 101</p>
+                    </div>
+                    <div class="video-item">
+                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/YOUTUBE_VIDEO_ID_5" title="Placeholder Video 5" frameborder="0" allowfullscreen></iframe>
+                        <p class="video-title">Placeholder: Boolean Algebra Concepts</p>
+                    </div>
+                    <div class="video-item">
+                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/YOUTUBE_VIDEO_ID_6" title="Placeholder Video 6" frameborder="0" allowfullscreen></iframe>
+                        <p class="video-title">Placeholder: Logic Gates Explained</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="timetable" class="content-section grey-bg">
+            <div class="container">
+                <h2 class="section-title">📅 Class Time Table</h2>
+                <p class="subtitle">Below is the schedule for all physical and online ICT classes. Please check back for updates!</p>
+                <div class="table-responsive">
+                    <table class="class-table">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Grade/Class</th>
+                                <th>Topic/Location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Saturday</td>
+                                <td>8:00 AM - 10:00 AM</td>
+                                <td>2026 A/L ICT (Batch A)</td>
+                                <td>Theory Class (Nenara-Mathugama)</td>
+                            </tr>
+                            <tr>
+                                <td>Wednesday</td>
+                                <td>3:00 PM - 5:00 PM</td>
+                                <td>2027 A/L ICT</td>
+                                <td>Theory Class (Nenara-Mathugama)</td>
+                            </tr>
+                            <tr>
+                                <td>Sunday</td>
+                                <td>12:30 PM - 2:30 PM</td>
+                                <td>2026 A/L ICT (Batch B)</td>
+                                <td>Theory Class (Nenara-Mathugama)</td>
+                            </tr>
+                            <tr>
+                                <td>Sunday</td>
+                                <td>9:00 AM - 11:00 AM</td>
+                                <td>O/L ICT</td>
+                                <td>Practical Session (Online)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Rumesh Weerasekara ICT Class. <br>Design by Sandun Madushka.</p>
+        </div>
+    </footer>
+
+    <script> document.addEventListener('DOMContentLoaded', () => {
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+
+    // Toggle menu visibility and animation
+    mobileMenu.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        mobileMenu.classList.toggle('is-active');
+    });
+
+    // Close menu when a link is clicked (for single-page navigation)
+    const links = document.querySelectorAll('.nav-links a');
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                mobileMenu.classList.remove('is-active');
+            }
+        });
+    });
+});</script>
+</body>
+</html>
